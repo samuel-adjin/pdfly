@@ -1,27 +1,35 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/shared/brand-logo";
 import { ROUTES } from "@/config/routes";
+import { DEFAULT_LOCALE, localizedPath, type Locale } from "@/lib/i18n/config";
+import { pick } from "@/lib/i18n/messages";
+import { UI_MESSAGES } from "@/lib/i18n/ui-messages";
 
-const LINKS = [
-  { href: ROUTES.tools, label: "All tools" },
-  { href: ROUTES.guides, label: "Guides" },
-];
+export function SiteFooter({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
+  const m = pick(UI_MESSAGES, locale);
+  const links =
+    locale === DEFAULT_LOCALE
+      ? [
+          { href: ROUTES.tools, label: m.nav.allTools },
+          { href: ROUTES.guides, label: m.nav.guides },
+        ]
+      : [{ href: localizedPath(ROUTES.home, locale), label: m.nav.allTools }];
 
-export function SiteFooter() {
   return (
     <footer className="border-t border-border pt-10 pb-14 text-body-sm text-muted-foreground">
       <div className="wrap flex flex-wrap justify-between gap-6">
         <div>
-          <span className="text-base font-semibold tracking-[-0.03em] text-foreground">Inkwell</span>
-          <p className="mt-2 mb-0">PDF tools that keep your files yours.</p>
+          <BrandLogo size="sm" />
+          <p className="mt-2 mb-0">{m.nav.tagline}</p>
         </div>
-        <nav aria-label="Footer" className="flex flex-wrap gap-5">
-          {LINKS.map((link) => (
+        <nav aria-label={m.nav.footer} className="flex flex-wrap gap-5">
+          {links.map((link) => (
             <Link key={link.href} href={link.href} className="text-muted-foreground hover:text-foreground">
               {link.label}
             </Link>
           ))}
         </nav>
-        <p className="m-0">© 2026 Inkwell</p>
+        <p className="m-0">© 2026 Pdfly</p>
       </div>
     </footer>
   );

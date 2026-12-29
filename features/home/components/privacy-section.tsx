@@ -24,7 +24,7 @@ export function PrivacySection() {
       <div className="wrap">
         <h2 className="m-0 text-[24px] leading-[30px] font-semibold tracking-[-0.025em] md:text-h2">Your files stay yours</h2>
         <p className="mt-3.5 mb-0 max-w-[520px] text-base leading-6 text-muted-foreground md:mt-5 md:text-body-lg">
-          You shouldn’t have to trust a website with a lease, a payslip or a passport scan. So we built Inkwell to need as
+          You shouldn’t have to trust a website with a lease, a payslip or a passport scan. So we built Pdfly to need as
           little trust as possible.
         </p>
         <ul className="mt-8 grid list-none gap-7 p-0 md:grid-cols-3 md:gap-8">

@@ -1,5 +1,5 @@
 /** Brand facts shared by metadata, structured data and the OG image. */
-export const SITE_NAME = "Inkwell";
+export const SITE_NAME = "Pdfly";
 export const SITE_TAGLINE = "Free PDF tools that run in your browser";
 export const SITE_DESCRIPTION =
   "Merge, split, compress, convert, edit and sign PDFs for free, with no sign-up. Every tool runs on your device, so your files are never uploaded.";

@@ -26,14 +26,14 @@ export default function manifest(): MetadataRoute.Manifest {
       { name: "Sign PDF", url: ROUTES.signPdf },
       { name: "Resize image", url: ROUTES.resizeImage },
     ],
-    // Android "Share to Inkwell": the service worker receives the file and hands it to the page.
+    // Android "Share to Pdfly": the service worker receives the file and hands it to the page.
     share_target: {
       action: ROUTES.openShared,
       method: "POST",
       enctype: "multipart/form-data",
       params: { files: [{ name: "file", accept: ["application/pdf", ".pdf", "image/png", "image/jpeg", "image/webp"] }] },
     },
-    // Desktop "Open with Inkwell" for installed apps (Chromium).
+    // Desktop "Open with Pdfly" for installed apps (Chromium).
     file_handlers: [
       {
         action: ROUTES.openShared,

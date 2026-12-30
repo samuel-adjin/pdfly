@@ -4,11 +4,14 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useMessages } from "@/lib/i18n/locale-provider";
+import { UI_MESSAGES } from "@/lib/i18n/ui-messages";
 import { ThemeToggle } from "./theme-toggle";
 
 export type NavLink = { href: string; label: string };
 
 export function MobileMenu({ links }: { links: readonly NavLink[] }) {
+  const m = useMessages(UI_MESSAGES);
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -33,7 +36,7 @@ export function MobileMenu({ links }: { links: readonly NavLink[] }) {
         size="icon"
         aria-expanded={open}
         aria-controls={panelId}
-        aria-label={open ? "Close menu" : "Open menu"}
+        aria-label={open ? m.nav.closeMenu : m.nav.openMenu}
         onClick={() => setOpen((value) => !value)}
       >
         {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
@@ -41,7 +44,7 @@ export function MobileMenu({ links }: { links: readonly NavLink[] }) {
       {open ? (
         <nav
           id={panelId}
-          aria-label="Main"
+          aria-label={m.nav.main}
           className="absolute inset-x-0 top-14 z-20 grid gap-1 border-b border-border bg-background p-4 shadow-md"
         >
           {links.map((link) => (
@@ -55,7 +58,7 @@ export function MobileMenu({ links }: { links: readonly NavLink[] }) {
             </Link>
           ))}
           <div className="mt-2 flex items-center justify-between border-t border-border pt-3">
-            <span className="text-body-sm text-muted-foreground">Theme</span>
+            <span className="text-body-sm text-muted-foreground">{m.nav.theme}</span>
             <ThemeToggle />
           </div>
         </nav>

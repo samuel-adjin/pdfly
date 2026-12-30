@@ -1,7 +1,7 @@
 /*
- * Inkwell service worker.
+ * Pdfly service worker.
  * - Public pages work offline once visited (every tool runs in the browser).
- * - Android "Share to Inkwell": receives the shared file and hands it to /open.
+ * - Android "Share to Pdfly": receives the shared file and hands it to /open.
  * Private and token-based routes are never cached.
  */
 

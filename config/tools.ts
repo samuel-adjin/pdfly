@@ -82,6 +82,9 @@ export const TOOLS: readonly Tool[] = [
   { id: "invoice-generator", name: "Invoice generator", description: "Free invoice PDF, no sign-up", category: "Create", icon: ReceiptText, local: true, href: ROUTES.invoiceGenerator },
 ];
 
+/** Tool pages offered in every language (the site home is translated too). */
+export const TRANSLATED_PATHS: readonly string[] = TOOLS.flatMap((tool) => (tool.href ? [tool.href] : []));
+
 export function getTool(id: string): Tool | undefined {
   return TOOLS.find((tool) => tool.id === id);
 }

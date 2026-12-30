@@ -53,7 +53,7 @@ export function OpenShared() {
     const show = (file: File | null) => {
       if (!cancelled) setState(file ? { status: "ready", file } : { status: "empty" });
     };
-    // Installed desktop apps: "Open with Inkwell".
+    // Installed desktop apps: "Open with Pdfly".
     const launchQueue = (window as unknown as { launchQueue?: LaunchQueue }).launchQueue;
     launchQueue?.setConsumer(async ({ files }) => {
       const [handle] = files;
@@ -85,7 +85,7 @@ export function OpenShared() {
         <FileUp className="size-8 text-muted-foreground" aria-hidden="true" strokeWidth={1.5} />
         <h2 className="m-0 text-h3 font-semibold">No file to open</h2>
         <p className="m-0 max-w-[440px] text-body text-muted-foreground">
-          Share a PDF or photo to Inkwell from another app, or pick a tool and choose a file there.
+          Share a PDF or photo to Pdfly from another app, or pick a tool and choose a file there.
         </p>
       </div>
     );

@@ -17,13 +17,13 @@ export function Hero() {
         <div>
           <span className="inline-flex h-7 items-center gap-1.5 rounded-full bg-success-subtle px-2.5 text-body-sm font-medium text-success">
             <Lock className="size-4" aria-hidden="true" strokeWidth={1.75} />
-            Most tools run in your browser
+            All tools run in your browser
           </span>
           <h1 className="mt-4 mb-0 text-display-mobile font-semibold md:mt-5 lg:text-display">
             Quick PDF tools that keep your files private.
           </h1>
           <p className="mt-3.5 mb-0 max-w-[520px] text-base leading-6 text-muted-foreground md:mt-5 md:text-body-lg">
-            Merge, split, compress, convert and sign PDFs for free, with no account. Most tools work entirely on your
+            Merge, split, compress, convert and sign PDFs for free, with no account. Every tool works entirely on your
             device, so your documents are never uploaded.
           </p>
           <div className="mt-7 flex flex-wrap gap-2" aria-label="Popular tools" role="group">
@@ -56,7 +56,7 @@ export function Hero() {
           </Button>
           <p className="m-0 text-body-sm text-muted-foreground">PDF · up to {formatBytes(PLANS.free.maxFileBytes)} free</p>
           <PrivacyNote className="mt-2" title="Processed in your browser">
-            for most tools
+            for every tool
           </PrivacyNote>
         </div>
       </div>

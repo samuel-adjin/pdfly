@@ -15,6 +15,18 @@ describe("sitemap", () => {
     for (const guide of GUIDES) expect(paths).toContain(guidePath(guide));
   });
 
+  it("lists every tool in every language, with hreflang alternates", () => {
+    expect(paths).toContain("/es");
+    expect(paths).toContain("/pt-BR/merge-pdf");
+    expect(paths).toContain("/hi/passport-photo");
+    const entry = sitemap().find((item) => new URL(item.url).pathname === "/de/compress-pdf");
+    expect(entry?.alternates?.languages).toMatchObject({
+      en: expect.stringMatching(/\/compress-pdf$/),
+      fr: expect.stringMatching(/\/fr\/compress-pdf$/),
+      "x-default": expect.stringMatching(/\/compress-pdf$/),
+    });
+  });
+
   it("has no duplicate URLs", () => {
     expect(new Set(paths).size).toBe(paths.length);
   });

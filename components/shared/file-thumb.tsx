@@ -1,5 +1,5 @@
 /**
- * Generic document glyph with a format label, as in the Inkwell FileCard.
+ * Generic document glyph with a format label, as in the Pdfly FileCard.
  * Pass `src` (e.g. a rendered first page) to show a real preview instead.
  */
 export function FileThumb({ label = "PDF", src }: { label?: string; src?: string }) {

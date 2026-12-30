@@ -1,5 +1,8 @@
 import { ChevronDown } from "lucide-react";
 import { getTool } from "@/config/tools";
+import { DEFAULT_LOCALE, localizedPath, type Locale } from "@/lib/i18n/config";
+import { pick } from "@/lib/i18n/messages";
+import { UI_MESSAGES } from "@/lib/i18n/ui-messages";
 import type { FaqItem, HowToStep } from "@/lib/seo/schema";
 import { ToolChip } from "./tool-chip";
 
@@ -29,14 +32,14 @@ export function GuideHowTo({ id, title, steps }: GuideHowToProps) {
   );
 }
 
-type GuideFaqProps = { id: string; items: readonly FaqItem[] };
+type GuideFaqProps = { id: string; items: readonly FaqItem[]; locale?: Locale };
 
 /** Expandable questions; the first one starts open. */
-export function GuideFaq({ id, items }: GuideFaqProps) {
+export function GuideFaq({ id, items, locale = DEFAULT_LOCALE }: GuideFaqProps) {
   return (
     <section aria-labelledby={id}>
       <h2 id={id} className={h2Class}>
-        Questions
+        {pick(UI_MESSAGES, locale).sections.questions}
       </h2>
       <div className="mt-4 border-t border-border">
         {items.map((item, index) => (
@@ -57,18 +60,22 @@ export function GuideFaq({ id, items }: GuideFaqProps) {
   );
 }
 
-type GuideRelatedToolsProps = { id: string; toolIds: readonly string[] };
+type GuideRelatedToolsProps = { id: string; toolIds: readonly string[]; locale?: Locale };
 
-export function GuideRelatedTools({ id, toolIds }: GuideRelatedToolsProps) {
+export function GuideRelatedTools({ id, toolIds, locale = DEFAULT_LOCALE }: GuideRelatedToolsProps) {
+  const m = pick(UI_MESSAGES, locale);
+  const names: Record<string, { name: string } | undefined> = m.tools;
   return (
     <section aria-labelledby={id}>
       <h2 id={id} className="m-0 mb-3 text-h3 font-semibold">
-        Related tools
+        {m.sections.relatedTools}
       </h2>
       <div className="flex flex-wrap gap-2">
         {toolIds.map((toolId) => {
           const tool = getTool(toolId);
-          return tool ? <ToolChip key={toolId} icon={tool.icon} label={tool.name} href={tool.href} /> : null;
+          if (!tool) return null;
+          const href = tool.href ? localizedPath(tool.href, locale) : undefined;
+          return <ToolChip key={toolId} icon={tool.icon} label={names[toolId]?.name ?? tool.name} href={href} />;
         })}
       </div>
     </section>

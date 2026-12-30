@@ -4,6 +4,9 @@ import { AdSlot } from "@/components/shared/ad-slot";
 import { GuideFaq, GuideHowTo, GuideRelatedTools } from "@/components/shared/tool-guide";
 import { ToolStructuredData, type ToolGuideContent } from "@/components/shared/tool-structured-data";
 import { ROUTES } from "@/config/routes";
+import { DEFAULT_LOCALE, localizedPath, type Locale } from "@/lib/i18n/config";
+import { pick } from "@/lib/i18n/messages";
+import { UI_MESSAGES } from "@/lib/i18n/ui-messages";
 
 type ToolPageProps = {
   /** Page path, used for structured data. */
@@ -20,6 +23,7 @@ type ToolPageProps = {
   /** Extra content after the questions, e.g. links to related pages. */
   footer?: ReactNode;
   children: ReactNode;
+  locale?: Locale;
 };
 
 /** Standard layout for a tool page: heading, the tool, then how-to, questions and related tools. */
@@ -34,15 +38,18 @@ export function ToolPage({
   relatedToolIds,
   footer,
   children,
+  locale = DEFAULT_LOCALE,
 }: ToolPageProps) {
+  const m = pick(UI_MESSAGES, locale);
+  const toolsHref = locale === DEFAULT_LOCALE ? ROUTES.tools : localizedPath(ROUTES.home, locale);
   const idBase = path.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "tool";
   return (
     <main className="wrap pb-22">
-      <ToolStructuredData path={path} name={name} description={description} guide={guide} />
+      <ToolStructuredData path={path} name={name} description={description} guide={guide} locale={locale} />
       <div className="mx-auto max-w-[720px] pt-5 pb-4 md:pt-10 md:pb-7">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-body-sm text-muted-foreground">
-          <Link href={ROUTES.tools} className="text-muted-foreground no-underline hover:text-foreground">
-            All tools
+        <nav aria-label={m.nav.breadcrumb} className="flex items-center gap-1.5 text-body-sm text-muted-foreground">
+          <Link href={toolsHref} className="text-muted-foreground no-underline hover:text-foreground">
+            {m.nav.allTools}
           </Link>
           <span aria-hidden="true">/</span>
           <span>{category}</span>
@@ -55,10 +62,10 @@ export function ToolPage({
 
       <div className="mx-auto grid max-w-[880px] gap-10 pt-12 md:gap-14 md:pt-18">
         <GuideHowTo id={`${idBase}-howto`} title={guide.howToTitle} steps={guide.steps} />
-        <AdSlot />
-        <GuideFaq id={`${idBase}-faq`} items={guide.faq} />
+        <AdSlot locale={locale} />
+        <GuideFaq id={`${idBase}-faq`} items={guide.faq} locale={locale} />
         {footer}
-        <GuideRelatedTools id={`${idBase}-related`} toolIds={relatedToolIds} />
+        <GuideRelatedTools id={`${idBase}-related`} toolIds={relatedToolIds} locale={locale} />
       </div>
     </main>
   );

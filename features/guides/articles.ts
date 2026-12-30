@@ -68,7 +68,7 @@ export const GUIDES: readonly GuideArticle[] = [
       {
         heading: "Keep your documents private",
         paragraphs: [
-          "Many online compressors upload your file to their servers. Inkwell compresses in your browser, so contracts, payslips and ID scans never leave your device.",
+          "Many online compressors upload your file to their servers. Pdfly compresses in your browser, so contracts, payslips and ID scans never leave your device.",
         ],
       },
     ],

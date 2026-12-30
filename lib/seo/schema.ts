@@ -5,13 +5,14 @@ export type FaqItem = { q: string; a: string };
 export type BreadcrumbItem = { name: string; url: string };
 type JsonLdObject = Record<string, unknown>;
 
-export function webApplicationSchema(input: { name: string; description: string; url: string }): JsonLdObject {
+export function webApplicationSchema(input: { name: string; description: string; url: string; inLanguage?: string }): JsonLdObject {
   return {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     name: input.name,
     description: input.description,
     url: input.url,
+    ...(input.inLanguage ? { inLanguage: input.inLanguage } : {}),
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "Any",
     browserRequirements: "Requires JavaScript",

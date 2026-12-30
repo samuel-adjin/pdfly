@@ -81,7 +81,7 @@ export async function renderInvoice(data: InvoiceData): Promise<Uint8Array> {
   const { PDFDocument, StandardFonts, rgb } = await import("pdf-lib");
   const doc = await PDFDocument.create();
   doc.setTitle(`Invoice ${data.number}`.trim());
-  doc.setCreator("Inkwell invoice generator");
+  doc.setCreator("Pdfly invoice generator");
   const regular = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
   const clean = makeTextSanitizer(regular);
